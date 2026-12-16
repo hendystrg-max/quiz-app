@@ -71,3 +71,26 @@ h2 {
   background: #9ca3af;
   cursor: not-allowed;
 }
+
+.reponse:disabled {
+  cursor: default;
+}
+
+.reponse.correcte,
+.reponse.correcte:hover {
+  background: #15803d;
+  border-color: #15803d;
+  color: white;
+}
+
+.reponse.incorrecte,
+.reponse.incorrecte:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: white;
+}
+
+#feedback {
+  margin-bottom: 0;
+  font-weight: bold;
+}
