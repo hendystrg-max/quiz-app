@@ -48,3 +48,26 @@ h2 {
 .reponse:hover {
   background: #c7d2fe;
 }
+
+.reponse.choisie,
+.reponse.choisie:hover {
+  background: #4338ca;
+  border-color: #4338ca;
+  color: white;
+}
+
+#suivant {
+  margin-top: 24px;
+  padding: 12px 36px;
+  font-size: 16px;
+  background: #4338ca;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#suivant:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}

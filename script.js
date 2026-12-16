@@ -25,3 +25,52 @@ const questions = [
     bonneReponse: 0
   }
 ];
+
+let indexActuel = 0;
+let choixActuel = null;
+const reponsesUtilisateur = [];
+
+const progression = document.getElementById("progression");
+const titreQuestion = document.getElementById("question");
+const zoneReponses = document.getElementById("reponses");
+const boutons = document.querySelectorAll(".reponse");
+const boutonSuivant = document.getElementById("suivant");
+
+function afficherQuestion() {
+  const q = questions[indexActuel];
+  progression.textContent = `Question ${indexActuel + 1} sur ${questions.length}`;
+  titreQuestion.textContent = q.question;
+
+  boutons.forEach((bouton, i) => {
+    bouton.textContent = q.reponses[i];
+    bouton.classList.remove("choisie");
+  });
+
+  choixActuel = null;
+  boutonSuivant.disabled = true;
+}
+
+boutons.forEach((bouton, i) => {
+  bouton.addEventListener("click", () => {
+    boutons.forEach((b) => b.classList.remove("choisie"));
+    bouton.classList.add("choisie");
+    choixActuel = i;
+    boutonSuivant.disabled = false;
+  });
+});
+
+boutonSuivant.addEventListener("click", () => {
+  reponsesUtilisateur.push(choixActuel);
+  indexActuel++;
+
+  if (indexActuel < questions.length) {
+    afficherQuestion();
+  } else {
+    progression.textContent = "Quiz terminé !";
+    titreQuestion.textContent = `Tu as répondu aux ${reponsesUtilisateur.length} questions.`;
+    zoneReponses.hidden = true;
+    boutonSuivant.hidden = true;
+  }
+});
+
+afficherQuestion();
