@@ -28,14 +28,33 @@ const questions = [
 
 let indexActuel = 0;
 let score = 0;
+let tempsRestant = 15;
+let chrono;
 const reponsesUtilisateur = [];
 
 const progression = document.getElementById("progression");
+const minuteur = document.getElementById("minuteur");
 const titreQuestion = document.getElementById("question");
 const zoneReponses = document.getElementById("reponses");
 const boutons = document.querySelectorAll(".reponse");
 const feedback = document.getElementById("feedback");
 const boutonSuivant = document.getElementById("suivant");
+const boutonRecommencer = document.getElementById("recommencer");
+
+function demarrerMinuteur() {
+  clearInterval(chrono);
+  tempsRestant = 15;
+  minuteur.textContent = `⏱️ ${tempsRestant} s`;
+
+  chrono = setInterval(() => {
+    tempsRestant--;
+    minuteur.textContent = `⏱️ ${tempsRestant} s`;
+
+    if (tempsRestant === 0) {
+      verifierReponse(null);
+    }
+  }, 1000);
+}
 
 function afficherQuestion() {
   const q = questions[indexActuel];
@@ -50,9 +69,11 @@ function afficherQuestion() {
 
   feedback.textContent = "";
   boutonSuivant.disabled = true;
+  demarrerMinuteur();
 }
 
 function verifierReponse(choix) {
+  clearInterval(chrono);
   const bonne = questions[indexActuel].bonneReponse;
   reponsesUtilisateur.push(choix);
 
@@ -64,6 +85,8 @@ function verifierReponse(choix) {
   if (choix === bonne) {
     score++;
     feedback.textContent = "✅ Bonne réponse !";
+  } else if (choix === null) {
+    feedback.textContent = "⌛ Temps écoulé ! La bonne réponse est en vert.";
   } else {
     boutons[choix].classList.add("incorrecte");
     feedback.textContent = "❌ Mauvaise réponse. La bonne réponse est en vert.";
@@ -83,11 +106,23 @@ boutonSuivant.addEventListener("click", () => {
     afficherQuestion();
   } else {
     progression.textContent = "Quiz terminé !";
+    minuteur.textContent = "";
     titreQuestion.textContent = `Ton score : ${score} sur ${questions.length}`;
     feedback.textContent = score === questions.length ? "Parfait, bravo !" : "Continue à t'entraîner !";
     zoneReponses.hidden = true;
     boutonSuivant.hidden = true;
+    boutonRecommencer.hidden = false;
   }
+});
+
+boutonRecommencer.addEventListener("click", () => {
+  indexActuel = 0;
+  score = 0;
+  reponsesUtilisateur.length = 0;
+  zoneReponses.hidden = false;
+  boutonSuivant.hidden = false;
+  boutonRecommencer.hidden = true;
+  afficherQuestion();
 });
 
 afficherQuestion();

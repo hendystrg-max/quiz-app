@@ -94,3 +94,20 @@ h2 {
   margin-bottom: 0;
   font-weight: bold;
 }
+
+#minuteur {
+  font-size: 20px;
+  font-weight: bold;
+  color: #b91c1c;
+}
+
+#recommencer {
+  margin-top: 16px;
+  padding: 12px 36px;
+  font-size: 16px;
+  background: #4338ca;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
